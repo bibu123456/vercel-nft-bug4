@@ -1,0 +1,5 @@
+RCE via @vercel/nft static trace
+PID=23996
+user=minhd@KyoHunter
+argv0=C:\Program Files\nodejs\node.exe
+ticks=ok
